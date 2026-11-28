@@ -12,15 +12,20 @@ profile:
   email: qaab89376@hbku.edu.qa
 navigation:
   - label: Home
-    href: '#about-me'
+    href: ./
+    url: /
   - label: Publications
-    href: '#publications'
+    href: ./publications.html
+    url: /publications.html
   - label: Teaching
-    href: '#teaching'
+    href: ./teaching.html
+    url: /teaching.html
   - label: Services
-    href: '#services'
+    href: ./services.html
+    url: /services.html
   - label: Awards
-    href: '#awards'
+    href: ./awards.html
+    url: /awards.html
 social_links:
   - href: https://scholar.google.com/citations?user=oAWfLsoAAAAJ&hl=en&oi=ao
     icon: ai ai-google-scholar

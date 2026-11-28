@@ -1,5 +1,6 @@
 # Keep the site intentionally simple: static HTML plus Jekyll data/includes.
 title: Qaiser Abbas | PhD @ HBKU, Qatar
+url: https://qaixerabbas.github.io
 markdown: kramdown
 exclude:
   - README.md

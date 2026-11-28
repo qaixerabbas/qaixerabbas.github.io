@@ -1,0 +1,8 @@
+---
+layout: default
+title: Awards
+---
+{% include section-heading.html id="awards" title="Awards" %}
+<ul>
+{% for award in site.data.awards %}<li>{{ award }}</li>{% endfor %}
+</ul>

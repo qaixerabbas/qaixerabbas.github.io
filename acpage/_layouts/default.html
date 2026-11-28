@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="{{ site.data.site.language }}">
+  <head>
+    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.data.site.title }}</title>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ site.data.site.meta_description }}">
+    <meta name="keywords" content="{{ site.data.site.meta_keywords }}">
+
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="./assets/img/berry.png" type="image/png">
+    <link rel="icon" media="(prefers-color-scheme:light)" href="./assets/img/berry.png" type="image/png">
+    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css" integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin="anonymous">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/publications.css">
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <a class="image avatar" href="./"><img src="./assets/img/qysr.png" alt="{{ site.data.site.profile.avatar_alt }}"></a>
+
+        <h1>{{ site.data.site.profile.name }}</h1>
+
+        <position style="font-size:1.10rem;">{{ site.data.site.profile.position }}</position>
+        <br>
+        <autocolor>{{ site.data.site.profile.affiliation }}</autocolor>
+        <br><br>
+        <a href="mailto:{{ site.data.site.profile.email }}">{{ site.data.site.profile.email }}</a><br>
+
+        <br>
+        <div class="social-icons">
+        {% for social in site.data.site.social_links %}
+        <a style="margin: 0 {{ social.margin | default: '5px 0 0' }}" href="{{ social.href }}"{% if social.external or social.href contains '://' or social.href contains 'mailto:' %} target="_blank" rel="noopener"{% endif %}>
+          <i class="{{ social.icon }}"{% if social.icon_style %} style="{{ social.icon_style }}"{% endif %}></i>
+        </a>
+        {% endfor %}
+        </div>
+        <br>
+      </header>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="nav-toggle-icon" aria-hidden="true">&#9776;</span>
+          <span>Menu</span>
+        </button>
+        <div class="nav-links" id="primary-navigation">
+          {% for item in site.data.site.navigation %}<a href="{{ item.href }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+        </div>
+      </nav>
+
+      <section>
+        {{ content }}
+      </section>
+      <footer></footer>
+    </div>
+
+    <div id="bib-modal">
+      <div class="bibtex-content">
+        <button onclick="document.getElementById('bib-modal').style.display='none'" aria-label="Close">&times;</button>
+        <h3>BibTeX Citation</h3>
+        <pre id="bib-content"></pre>
+        <button id="copy-bibtex-btn" onclick="copyBibtex()">
+          <i class="fas fa-copy"></i> Copy BibTeX
+        </button>
+      </div>
+    </div>
+
+    <script>
+    async function showBibtex(key) {
+        const response = await fetch('./assets/bib/publications.bib');
+        if (!response.ok) throw new Error('Unable to load BibTeX file (' + response.status + ')');
+        const bib = await response.text();
+        const entries = bib.split(/(?=@\w+\s*\{)/);
+        const entry = entries.find(e => e.match(new RegExp('^@\\w+\\s*\\{\\s*' + key + '\\s*,')));
+        document.getElementById('bib-content').textContent = entry ? entry.trim() : 'Citation not found!';
+        document.getElementById('bib-modal').style.display = 'block';
+    }
+
+    async function copyBibtex() {
+        const content = document.getElementById('bib-content').textContent;
+        const button = document.getElementById('copy-bibtex-btn');
+        try {
+            await navigator.clipboard.writeText(content);
+            button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            button.style.backgroundColor = '#28a745';
+            button.style.color = '#ffffff';
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-copy"></i> Copy BibTeX';
+                button.style.backgroundColor = '';
+                button.style.color = '';
+            }, 2000);
+        } catch (error) {
+            button.innerHTML = '<i class="fas fa-times"></i> Copy failed!';
+        }
+    }
+    </script>
+
+    <script src="./assets/js/scale.fix.js"></script>
+    <script src="./assets/js/theme.js"></script>
+    <script src="./assets/js/site.js"></script>
+  </body>
+</html>
