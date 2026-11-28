@@ -49,6 +49,7 @@
         <div class="nav-links" id="primary-navigation">
           {% for item in site.data.site.navigation %}<a href="{{ item.href | relative_url }}"{% if page.url == item.url or page.layout == 'post' and item.url == '/blog/' %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
         </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"></button>
       </nav>
 
       <section>

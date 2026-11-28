@@ -88,6 +88,8 @@ body { background-color: #fff; padding: 0px; font: var(--body-font-size)/var(--b
 
 .nav-toggle { display: none; }
 
+.theme-toggle { align-self: center; }
+
 .site-nav::-webkit-scrollbar { display: none; }
 
 @media (prefers-color-scheme: dark) {
@@ -105,12 +107,22 @@ body { background-color: #fff; padding: 0px; font: var(--body-font-size)/var(--b
     padding: 8px 12px;
   }
 
+  .theme-toggle {
+    position: absolute;
+    top: calc(50% - 1.05rem);
+    right: 12px;
+  }
+
+  .site-nav.is-open .theme-toggle { top: 1rem; }
+
   .nav-toggle {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     width: 100%;
     padding: 8px 4px;
+    padding-right: 3rem;
+    box-sizing: border-box;
     border: 0;
     background: transparent;
     color: #043361;
