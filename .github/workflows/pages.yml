@@ -25,7 +25,7 @@ jobs:
 
       - name: Build acpage
         working-directory: acpage
-        run: bundle exec jekyll build --destination ../public/acpage
+        run: bundle exec jekyll build --baseurl /acpage --destination ../public/acpage
 
       - name: Copy root website
         run: |

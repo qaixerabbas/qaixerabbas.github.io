@@ -15,6 +15,8 @@ This is the same portfolio content and visual design reorganized for Jekyll. The
 
 Jekyll generates the rendered site in `_site/` for local preview. Do not edit or commit that generated output; the Pages workflow builds `acpage` from its source files into `public/acpage`.
 
+The GitHub Pages workflow publishes this site at `/acpage/`; the domain root continues to serve the separate root website.
+
 ## Where to edit structure
 
 - `index.html` contains the page shell and section order.
