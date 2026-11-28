@@ -9,19 +9,19 @@
     <meta name="description" content="{{ site.data.site.meta_description }}">
     <meta name="keywords" content="{{ site.data.site.meta_keywords }}">
 
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="./assets/img/berry.png" type="image/png">
-    <link rel="icon" media="(prefers-color-scheme:light)" href="./assets/img/berry.png" type="image/png">
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ '/assets/img/berry.png' | relative_url }}" type="image/png">
+    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ '/assets/img/berry.png' | relative_url }}" type="image/png">
+    <script src="{{ '/assets/js/favicon-switcher.js' | relative_url }}" type="application/javascript"></script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css" integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin="anonymous">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}">
   </head>
   <body>
     <div class="wrapper">
       <header>
-        <a class="image avatar" href="./"><img src="./assets/img/qysr.png" alt="{{ site.data.site.profile.avatar_alt }}"></a>
+        <a class="image avatar" href="{{ '/' | relative_url }}"><img src="{{ site.data.site.profile.avatar | relative_url }}" alt="{{ site.data.site.profile.avatar_alt }}"></a>
 
         <h1>{{ site.data.site.profile.name }}</h1>
 
@@ -33,11 +33,10 @@
 
         <br>
         <div class="social-icons">
-        {% for social in site.data.site.social_links %}
-        <a style="margin: 0 {{ social.margin | default: '5px 0 0' }}" href="{{ social.href }}"{% if social.external or social.href contains '://' or social.href contains 'mailto:' %} target="_blank" rel="noopener"{% endif %}>
+        {%- for social in site.data.site.social_links -%}
+        <a style="margin: 0 {{ social.margin | default: '5px 0 0' }}" href="{% if social.external or social.href contains '://' or social.href contains 'mailto:' %}{{ social.href }}{% else %}{{ social.href | relative_url }}{% endif %}"{% if social.external or social.href contains '://' or social.href contains 'mailto:' %} target="_blank" rel="noopener"{% endif %}>
           <i class="{{ social.icon }}"{% if social.icon_style %} style="{{ social.icon_style }}"{% endif %}></i>
-        </a>
-        {% endfor %}
+        </a>{%- endfor -%}
         </div>
         <br>
       </header>
@@ -48,7 +47,7 @@
           <span>Menu</span>
         </button>
         <div class="nav-links" id="primary-navigation">
-          {% for item in site.data.site.navigation %}<a href="{{ item.href }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+          {% for item in site.data.site.navigation %}<a href="{{ item.href | relative_url }}"{% if page.url == item.url or page.layout == 'post' and item.url == '/blog/' %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
         </div>
       </nav>
 
@@ -71,7 +70,7 @@
 
     <script>
     async function showBibtex(key) {
-        const response = await fetch('./assets/bib/publications.bib');
+        const response = await fetch('{{ "/assets/bib/publications.bib" | relative_url }}');
         if (!response.ok) throw new Error('Unable to load BibTeX file (' + response.status + ')');
         const bib = await response.text();
         const entries = bib.split(/(?=@\w+\s*\{)/);
@@ -99,8 +98,8 @@
     }
     </script>
 
-    <script src="./assets/js/scale.fix.js"></script>
-    <script src="./assets/js/theme.js"></script>
-    <script src="./assets/js/site.js"></script>
+    <script src="{{ '/assets/js/scale.fix.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
   </body>
 </html>

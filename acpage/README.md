@@ -11,6 +11,9 @@ This is the same portfolio content and visual design reorganized for Jekyll. The
 - `_data/teaching.yml`: one teaching position per list entry.
 - `_data/services.yml`: conference and journal reviewer lists.
 - `_data/awards.yml`: one award or scholarship per list entry.
+- `_posts/YYYY-MM-DD-title.md`: blog posts written in Markdown.
+
+Jekyll generates the rendered site in `_site/` for local preview. Do not edit or commit that generated output; the Pages workflow builds `acpage` from its source files into `public/acpage`.
 
 ## Where to edit structure
 

@@ -2,6 +2,12 @@
 title: Qaiser Abbas | PhD @ HBKU, Qatar
 url: https://qaixerabbas.github.io
 markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
 exclude:
   - README.md
   - portfolio-refactored.zip

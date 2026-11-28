@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">Self-supervised learning workflow for histopathology</title>
+  <desc id="description">Unlabeled tissue patches are transformed into two views, used to pretrain an encoder, and adapted to a labeled histopathology task.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#52708c"/>
+    </marker>
+    <pattern id="tissueA" width="72" height="72" patternUnits="userSpaceOnUse">
+      <rect width="72" height="72" fill="#f3d9e6"/>
+      <path d="M0 22C15 4 25 36 42 17S62 7 72 24M-4 58C15 39 27 69 44 48S63 42 76 57" fill="none" stroke="#b65c8a" stroke-width="8" opacity=".58"/>
+      <circle cx="18" cy="18" r="4" fill="#55345d"/><circle cx="53" cy="32" r="5" fill="#55345d"/><circle cx="28" cy="53" r="4" fill="#55345d"/>
+    </pattern>
+    <pattern id="tissueB" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <rect width="72" height="72" fill="#f5e0e9"/>
+      <path d="M0 22C15 4 25 36 42 17S62 7 72 24M-4 58C15 39 27 69 44 48S63 42 76 57" fill="none" stroke="#9e6595" stroke-width="8" opacity=".58"/>
+      <circle cx="18" cy="18" r="4" fill="#46385d"/><circle cx="53" cy="32" r="5" fill="#46385d"/><circle cx="28" cy="53" r="4" fill="#46385d"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="1172" height="332" rx="18" fill="#f7f9fc" stroke="#d8e1eb" stroke-width="2"/>
+
+  <g font-family="Arial, sans-serif" fill="#20364d">
+    <text x="64" y="62" font-size="21" font-weight="700">1. Unlabeled patches</text>
+    <text x="430" y="62" font-size="21" font-weight="700">2. Self-supervised pretraining</text>
+    <text x="865" y="62" font-size="21" font-weight="700">3. Adapt to a task</text>
+  </g>
+
+  <g stroke="#c792b1" stroke-width="2">
+    <rect x="72" y="104" width="92" height="92" rx="8" fill="url(#tissueA)"/>
+    <rect x="177" y="104" width="92" height="92" rx="8" fill="url(#tissueB)"/>
+    <rect x="124" y="211" width="92" height="92" rx="8" fill="url(#tissueA)"/>
+  </g>
+  <text x="74" y="328" font-family="Arial, sans-serif" font-size="16" fill="#536a80">Tissue-image tiles</text>
+
+  <path d="M292 205H365" fill="none" stroke="#52708c" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="404" y="104" width="132" height="78" rx="10" fill="#e8f1fa" stroke="#9bb6cf" stroke-width="2"/>
+    <rect x="404" y="211" width="132" height="78" rx="10" fill="#f6eaf1" stroke="#c9a4bb" stroke-width="2"/>
+    <text x="470" y="137" font-size="16" fill="#20364d">View A</text>
+    <text x="470" y="160" font-size="13" fill="#536a80">crop / color</text>
+    <text x="470" y="244" font-size="16" fill="#20364d">View B</text>
+    <text x="470" y="267" font-size="13" fill="#536a80">crop / stain</text>
+    <path d="M545 146H582M545 250H582M582 146V250" fill="none" stroke="#52708c" stroke-width="3"/>
+    <rect x="590" y="157" width="160" height="82" rx="14" fill="#dcebe8" stroke="#89aaa3" stroke-width="2"/>
+    <text x="670" y="192" font-size="17" font-weight="700" fill="#20364d">Encoder</text>
+    <text x="670" y="216" font-size="13" fill="#536a80">learn features</text>
+  </g>
+
+  <path d="M764 198H823" fill="none" stroke="#52708c" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="856" y="111" width="250" height="70" rx="12" fill="#e8f1fa" stroke="#9bb6cf" stroke-width="2"/>
+    <text x="981" y="142" text-anchor="middle" font-size="17" font-weight="700" fill="#20364d">Pretrained representation</text>
+    <text x="981" y="163" text-anchor="middle" font-size="13" fill="#536a80">transfer to labeled examples</text>
+    <path d="M981 183V215" fill="none" stroke="#52708c" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="856" y="225" width="250" height="70" rx="12" fill="#f6eaf1" stroke="#c9a4bb" stroke-width="2"/>
+    <text x="981" y="256" text-anchor="middle" font-size="17" font-weight="700" fill="#20364d">Downstream task</text>
+    <text x="981" y="277" text-anchor="middle" font-size="13" fill="#536a80">e.g., tissue classification</text>
+  </g>
+</svg>

@@ -44,16 +44,19 @@ let currentTheme = activeTheme;
 const applyTheme = (themeName) => {
   applyThemeVariables(themePresets[themeName]);
   currentTheme = themeName;
+  if (!themeToggle) return;
   const nextTheme = toggleThemes[(toggleThemes.indexOf(currentTheme) + 1) % toggleThemes.length];
   themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
   themeToggle.setAttribute('title', `Switch to ${nextTheme} theme`);
   themeToggle.innerHTML = nextTheme === 'dark' ? '<i class="fas fa-moon theme-toggle-icon" aria-hidden="true"></i>' : '<i class="fas fa-sun theme-toggle-icon" aria-hidden="true"></i>';
 };
 
-themeToggle.addEventListener('click', () => {
-  const nextTheme = toggleThemes[(toggleThemes.indexOf(currentTheme) + 1) % toggleThemes.length];
-  applyTheme(nextTheme);
-});
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = toggleThemes[(toggleThemes.indexOf(currentTheme) + 1) % toggleThemes.length];
+    applyTheme(nextTheme);
+  });
+}
 applyTheme(currentTheme);
 
 // Set to true to show publication images.

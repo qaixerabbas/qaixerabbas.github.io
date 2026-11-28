@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="blog-post">
+  {% include section-heading.html id="post-title" title=page.title %}
+  <p class="blog-post-date">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+  </p>
+  <div class="blog-post-content">
+    {{ content }}
+  </div>
+  <!-- <p class="blog-back-link"><a href="{{ '/blog/' | relative_url }}">Back to Blog</a></p> -->
+</article>

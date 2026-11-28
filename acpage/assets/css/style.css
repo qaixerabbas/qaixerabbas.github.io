@@ -247,6 +247,20 @@ a:hover small { color: #777; }
   padding-right: 0.75rem;
 }
 
+.blog-post-preview {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.blog-post-preview:first-child { padding-top: 0; }
+.blog-post-preview:last-child { border-bottom: 0; }
+.blog-post-preview h3 { margin: 0 0 0.35rem; }
+.blog-post-date { color: #777; font-size: 0.9em; margin: 0 0 0.5rem; }
+.blog-post-figure { margin: 1.5rem 0; }
+.blog-post-figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.blog-post-figure figcaption { margin-top: 0.5rem; color: #777; font-size: 0.9em; text-align: left; }
+.blog-back-link { margin-top: 2rem; }
+
 blockquote { border-left: 1px solid #e5e5e5; margin: 0; padding: 0 0 0 20px; font-style: italic; }
 
 code, pre { font-family: Monaco, Bitstream Vera Sans Mono, Lucida Console, Terminal, Consolas, Liberation Mono, DejaVu Sans Mono, Courier New, monospace; color: #333; }

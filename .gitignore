@@ -1,1 +1,4 @@
 *.DS_Store
+
+# Generated locally by Jekyll; GitHub Pages builds acpage into public/acpage.
+acpage/_site/

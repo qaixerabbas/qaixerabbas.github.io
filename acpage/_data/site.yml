@@ -5,32 +5,35 @@ meta_keywords: minimal light
 canonical_url: https://minimal-light-theme.yliu.me/
 profile:
   name: Qaiser Abbas
-  avatar: ./assets/img/qysr.png
+  avatar: /assets/img/qysr.png
   avatar_alt: avatar
   position: Ph.D. (CSE) Student @
   affiliation: Hamad Bin Khalifa University, Qatar
   email: qaab89376@hbku.edu.qa
 navigation:
   - label: Home
-    href: ./
+    href: /
     url: /
   - label: Publications
-    href: ./publications.html
+    href: /publications.html
     url: /publications.html
   - label: Teaching
-    href: ./teaching.html
+    href: /teaching.html
     url: /teaching.html
   - label: Services
-    href: ./services.html
+    href: /services.html
     url: /services.html
   - label: Awards
-    href: ./awards.html
+    href: /awards.html
     url: /awards.html
+  - label: Blog
+    href: /blog/
+    url: /blog/
 social_links:
   - href: https://scholar.google.com/citations?user=oAWfLsoAAAAJ&hl=en&oi=ao
     icon: ai ai-google-scholar
     icon_style: font-size:1.2rem
-  - href: assets/files/abbas_cv.pdf
+  - href: /assets/files/abbas_cv.pdf
     icon: ai ai-cv
     icon_style: font-size:1.3rem;
   - href: https://github.com/qaixerabbas
